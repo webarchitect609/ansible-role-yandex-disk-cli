@@ -1,6 +1,8 @@
 ---
 # repository URL
-yadisk_cli_deb_source: "deb [arch=amd64] https://repo.yandex.ru/yandex-disk/deb/ stable main"
+yadisk_cli_uris: "https://repo.yandex.ru/yandex-disk/deb/"
+yadisk_cli_suites: "stable"
+yadisk_cli_components: "main"
 
 # package name
 yadisk_cli_package: yandex-disk

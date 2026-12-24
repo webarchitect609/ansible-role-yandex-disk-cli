@@ -1,8 +1,4 @@
 ---
-- name: "Fix 'configured multiple times'"
-  ansible.builtin.file:
-    path: "/etc/apt/sources.list.d/repo_yandex_ru_yandex_disk_deb.list"
-    state: absent
 
 - name: "Refresh apt sources list"
   ansible.builtin.apt:
@@ -24,9 +20,12 @@
     url: "{{ yadisk_cli_gpg_key_url }}"
 
 - name: "Add repository"
-  ansible.builtin.apt_repository:
-    repo: "{{ yadisk_cli_deb_source }}"
-    filename: "yandex-disk"
+  ansible.builtin.deb822_repository:
+    name: "yandex-disk"
+    uris: "{{ yadisk_cli_uris }}"
+    suites: "{{ yadisk_cli_suites }}"
+    components: "{{ yadisk_cli_components }}"
+    signed_by: "{{ yadisk_cli_gpg_key_url }}"
     state: present
 
 - name: "Install Yandex Disk"
